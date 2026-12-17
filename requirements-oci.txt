@@ -1,0 +1,3 @@
+-r requirements.txt
+langchain-oci>=0.1,<2
+oracledb>=2.3,<4

@@ -1,0 +1,26 @@
+{
+  "request_id": "d6227ffd-f4fe-4418-a2fa-4ad38c297ddb",
+  "status": "answered",
+  "mode": "local-extractive",
+  "corpus_version": "568e19d03da084f78a0680d00a9473e45070bad95f9335059df2e03aa887b51b",
+  "retrieved": 3,
+  "retrieved_ids": [
+    "C069372220d5d",
+    "Cbce4d9b9c0a1",
+    "C7c65e883b27f"
+  ],
+  "cited_ids": [
+    "C069372220d5d"
+  ],
+  "elapsed_ms": 0.696,
+  "answer": "O erro ExpiredToken indica que a credencial temporária usada na chamada não está mais válida. Verificar duração da sessão, validade do token, renovação automática e permissões da identidade autorizada sem imprimir o segredo. Correlacionar a falha com o tempo de processamento e o acesso ao armazenamento. [C069372220d5d]",
+  "sources": [
+    {
+      "id": "C069372220d5d",
+      "source": "04-token.md",
+      "title": "Credencial temporária expirada",
+      "excerpt": "O erro ExpiredToken indica que a credencial temporária usada na chamada não está mais válida. Verificar duração da sessão, validade do token, renovação automática e permissões da identidade autorizada sem imprimir o segredo. Correlacionar a falha com o tempo de processamento e o acesso ao armazenamento.",
+      "score": 0.46737
+    }
+  ]
+}

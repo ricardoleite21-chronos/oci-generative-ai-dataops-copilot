@@ -1,0 +1,43 @@
+test_bad_payload (test_copilot.ApiTests.test_bad_payload) ... [installed FastAPI test client]:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+ok
+test_blocked (test_copilot.ApiTests.test_blocked) ... ok
+test_health (test_copilot.ApiTests.test_health) ... ok
+test_home (test_copilot.ApiTests.test_home) ... ok
+test_post (test_copilot.ApiTests.test_post) ... ok
+test_bad_top_k (test_copilot.CloudContractTests.test_bad_top_k) ... ok
+test_cloud_opt_in (test_copilot.CloudContractTests.test_cloud_opt_in) ... ok
+test_cloud_region (test_copilot.CloudContractTests.test_cloud_region) ... ok
+test_ingest_commit_and_bind (test_copilot.CloudContractTests.test_ingest_commit_and_bind) ... ok
+test_ingest_rollback (test_copilot.CloudContractTests.test_ingest_rollback) ... ok
+test_langchain_contract (test_copilot.CloudContractTests.test_langchain_contract) ... ok
+test_namespace_model (test_copilot.CloudContractTests.test_namespace_model) ... ok
+test_search_empty_index (test_copilot.CloudContractTests.test_search_empty_index) ... ok
+test_search_vector_bind (test_copilot.CloudContractTests.test_search_vector_bind) ... ok
+test_vector_bad (test_copilot.CloudContractTests.test_vector_bad) ... ok
+test_vector_good (test_copilot.CloudContractTests.test_vector_good) ... ok
+test_accent_alias (test_copilot.RetrievalTests.test_accent_alias) ... ok
+test_chunk_overlap (test_copilot.RetrievalTests.test_chunk_overlap) ... ok
+test_corpus_unique (test_copilot.RetrievalTests.test_corpus_unique) ... ok
+test_empty_corpus (test_copilot.RetrievalTests.test_empty_corpus) ... ok
+test_no_terms (test_copilot.RetrievalTests.test_no_terms) ... ok
+test_reproducible_digest (test_copilot.RetrievalTests.test_reproducible_digest) ... ok
+test_top_k (test_copilot.RetrievalTests.test_top_k) ... ok
+test_vector_order (test_copilot.RetrievalTests.test_vector_order) ... ok
+test_abstain (test_copilot.ServiceTests.test_abstain) ... ok
+test_answered_and_grounded (test_copilot.ServiceTests.test_answered_and_grounded) ... ok
+test_block_injection (test_copilot.ServiceTests.test_block_injection) ... ok
+test_block_ocid (test_copilot.ServiceTests.test_block_ocid) ... ok
+test_block_secret (test_copilot.ServiceTests.test_block_secret) ... ok
+test_empty (test_copilot.ServiceTests.test_empty) ... ok
+test_evaluation (test_copilot.ServiceTests.test_evaluation) ... ok
+test_fabricated_citation (test_copilot.ServiceTests.test_fabricated_citation) ... ok
+test_invalid_top_k (test_copilot.ServiceTests.test_invalid_top_k) ... ok
+test_limit (test_copilot.ServiceTests.test_limit) ... ok
+test_missing_citation (test_copilot.ServiceTests.test_missing_citation) ... ok
+test_trace_no_question (test_copilot.ServiceTests.test_trace_no_question) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.309s
+
+OK

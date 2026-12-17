@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DataOps Copilot</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><div class="brand"><span class="mark">D</span><div><strong>DataOps Copilot</strong><small>Engineering &amp; Observability</small></div></div><span id="mode" class="badge">Conectando…</span></header>
+<main>
+<section class="intro"><h1>Diagnostique incidentes com evidências.</h1><p>Consulte os runbooks fictícios de sustentação. O assistente é somente leitura e cita o material usado na resposta.</p></section>
+<div class="layout">
+<section class="panel"><h2>Consulta</h2>
+<form id="form"><label for="question">Qual é a sua dúvida operacional?</label><textarea id="question" maxlength="700" required placeholder="Ex.: Como diagnosticar uma falha de shuffle?"></textarea><div class="control"><label for="topk">Trechos recuperados</label><select id="topk"><option>3</option><option>5</option><option>8</option></select><button type="submit" id="submit">Consultar</button></div></form>
+<div class="suggestions"><button type="button" data-question="Como investigar atraso de workflow ETL e SLA?">Atraso de ETL</button><button type="button" data-question="Como diagnosticar ExpiredToken e credencial temporária?">ExpiredToken</button><button type="button" data-question="Como investigar FetchFailedException e perda de executor Spark?">Falha de Spark</button></div>
+<div id="answer" class="answer" aria-live="polite"><span class="muted">A resposta aparecerá aqui.</span></div></section>
+<aside><section class="panel"><h2>Rastreabilidade</h2><div id="trace" class="muted">Aguardando consulta</div></section><section class="panel"><h2>Fontes citadas</h2><div id="sources" class="muted">Nenhuma fonte consultada.</div></section></aside>
+</div>
+<footer>Laboratório independente · dados exclusivamente sintéticos · sem execução de comandos</footer>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
