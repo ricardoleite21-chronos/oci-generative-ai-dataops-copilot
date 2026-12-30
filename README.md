@@ -10,7 +10,8 @@
 [![Oracle Vector Search](https://img.shields.io/badge/Oracle-AI_Vector_Search-C74634?style=flat-square)](sql/oracle_vector_schema.sql)
 [![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white)](Dockerfile)
-[![Testes locais](https://img.shields.io/badge/Testes_locais-36%2F36-2EA44F?style=flat-square)](docs/05-evaluation.md)
+[![Testes locais](https://img.shields.io/badge/Testes_locais-47%2F47-2EA44F?style=flat-square)](tests/test_regression.py)
+[![Cobertura Python](https://img.shields.io/badge/Cobertura_Python-100%25-2EA44F?style=flat-square)](tests/test_regression.py)
 [![Certificação](https://img.shields.io/badge/OCI-GenAI_Professional_2025-D09337?style=flat-square)](docs/01-certification.md)
 [![Licença](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 
@@ -126,7 +127,8 @@ Consulte o [guia cloud](docs/03-oci-setup.md). São necessários um ambiente Ora
 
 | Indicador | Resultado local |
 |---|---:|
-| Testes automatizados | **36/36** |
+| Testes automatizados | **47/47 (100%)** |
+| Cobertura de instruções Python em `copilot/` | **336/336 (100%)** |
 | Smoke test | **22/22** |
 | Stress test inicial | 8/10 |
 | Stress test após correções | **10/10** |
@@ -134,12 +136,16 @@ Consulte o [guia cloud](docs/03-oci-setup.md). São necessários um ambiente Ora
 | Validade das citações no smoke test | 1,00 |
 
 ```bash
-python -m unittest discover -s tests -v
+python -m pip install coverage==7.18.1
+python -m coverage run --source=copilot -m unittest discover -s tests -v
+python -m coverage report -m --fail-under=100
 python -m copilot evaluate
 python -m copilot evaluate --questions data/eval/stress_questions.json --output output/stress.json
 ```
 
-[Relatório de qualidade](docs/05-evaluation.md) · [Resultado de smoke](examples/evaluation.json) · [Stress baseline](examples/stress-baseline.json) · [Stress revisado](examples/stress-evaluation.json)
+**Revalidação de 30/12/2026:** 11 novos [testes de regressão](tests/test_regression.py), incluindo CLI, API, entradas inválidas e contratos simulados dos SDKs OCI/Oracle, com Python 3.12.16. O corpus, smoke e stress foram preservados. Foi removida uma condição inalcançável no chunking, sem alterar os resultados. [GitHub Actions](https://github.com/ricardoleite21-chronos/oci-generative-ai-dataops-copilot/actions) restaurado para Python 3.11/3.12; execução remota pendente. Cobertura Python não representa cobertura de JavaScript, homologação dos SDKs reais nem validação de produção.
+
+[Relatório original de qualidade](docs/05-evaluation.md) · [Resultado de smoke](examples/evaluation.json) · [Stress baseline](examples/stress-baseline.json) · [Stress revisado](examples/stress-evaluation.json)
 
 Essas métricas são restritas ao corpus sintético e aos casos testados. Os casos de stress foram usados na otimização, não constituindo conjunto independente. Não são métricas de uma implantação OCI, de avaliação humana do LLM ou de produção. Os guardrails são demonstrativos e não substituem gestão de acesso e segurança.
 
