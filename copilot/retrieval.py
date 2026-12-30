@@ -59,9 +59,8 @@ def load_chunks(root, max_words=180, overlap=25):
         for paragraph in paragraphs:
             words = paragraph.split()
             for start in range(0, len(words), max_words - overlap):
+                # range only yields positions inside nonempty words; max_words > overlap >= 0.
                 section = " ".join(words[start:start + max_words])
-                if not section:
-                    continue
                 part += 1
                 identity = hashlib.sha256(
                     f"{path.name}|{part}|{title}|{section}".encode()
