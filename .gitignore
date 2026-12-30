@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+output/
+.pytest_cache/
+.coverage
+*.pem
+*.key
+wallet/
+.DS_Store
