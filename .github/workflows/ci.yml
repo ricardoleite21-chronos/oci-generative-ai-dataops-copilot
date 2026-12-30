@@ -1,0 +1,30 @@
+name: Quality
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    env:
+      COPILOT_ALLOW_CLOUD: '0'
+      COPILOT_MODE: local
+    strategy:
+      matrix:
+        python: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: python -m pip install -r requirements.txt coverage==7.18.1
+      - run: python -m compileall -q copilot tests
+      - run: python -m coverage run --source=copilot -m unittest discover -s tests -v
+      - run: python -m coverage report -m --fail-under=100
+      - run: node --check web/app.js
+      - run: python -m copilot evaluate --output output/evaluation.json
+      - run: python -m copilot evaluate --questions data/eval/stress_questions.json --output output/stress.json
+      - run: python -c "import json; from pathlib import Path; assert all((r:=json.loads(p.read_text()))['passed']==r['cases'] for p in Path('output').glob('*.json'))"
